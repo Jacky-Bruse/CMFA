@@ -68,9 +68,6 @@ class MainApplication : Application() {
                 assets.open("ASN.mmdb").copyTo(it)
             }
         }
-
-        // ponytail: 清理旧版本遗留文件，过几个版本后可删除此行
-        File(clashDir, "BundleMRS.7z").delete()
     }
 
     fun finalize() {
