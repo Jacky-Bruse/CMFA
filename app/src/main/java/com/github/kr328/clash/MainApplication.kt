@@ -69,15 +69,8 @@ class MainApplication : Application() {
             }
         }
 
-        val bundleMRSFile = File(clashDir, "BundleMRS.7z")
-        if (bundleMRSFile.exists() && bundleMRSFile.lastModified() < updateDate) {
-            bundleMRSFile.delete()
-        }
-        if (!bundleMRSFile.exists()) {
-            FileOutputStream(bundleMRSFile).use {
-                assets.open("BundleMRS.7z").copyTo(it)
-            }
-        }
+        // ponytail: 清理旧版本遗留文件，过几个版本后可删除此行
+        File(clashDir, "BundleMRS.7z").delete()
     }
 
     fun finalize() {
